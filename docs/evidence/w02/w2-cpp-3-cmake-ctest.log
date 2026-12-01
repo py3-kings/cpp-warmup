@@ -1,0 +1,67 @@
+===== CMAKE CONFIGURE =====
+-- Configuring done (0.1s)
+-- Generating done (0.5s)
+-- Build files have been written to: /mnt/d/work/cpp-media-player/build-wsl
+CONFIG_RC=0
+===== CMAKE BUILD =====
+[ 50%] Building CXX object CMakeFiles/w2_movable_file.dir/labs/w02/movable_file.cpp.o
+[100%] Linking CXX executable w2_movable_file
+[100%] Built target w2_movable_file
+BUILD_RC=0
+===== CTEST =====
+Internal ctest changing into directory: /mnt/d/work/cpp-media-player/build-wsl
+UpdateCTestConfiguration  from :/mnt/d/work/cpp-media-player/build-wsl/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/mnt/d/work/cpp-media-player/build-wsl/DartConfiguration.tcl
+Test project /mnt/d/work/cpp-media-player/build-wsl
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 10
+    Start 10: w2_cpp_3_movable_file
+
+10: Test command: /mnt/d/work/cpp-media-player/build-wsl/w2_movable_file
+10: Working Directory: /mnt/d/work/cpp-media-player/build-wsl
+10: Test timeout computed to be: 15
+10: [OPEN] artifacts/w2-cpp-3-move-ctor.txt
+10: [CLOSE] count=1 status=ok
+10: [MOVE CONSTRUCTOR] PASS
+10: [OPEN] artifacts/w2-cpp-3-target-old.txt
+10: [OPEN] artifacts/w2-cpp-3-source.txt
+10: [CLOSE] count=2 status=ok
+10: [CLOSE] count=3 status=ok
+10: [MOVE ASSIGNMENT] source_empty=yes target_valid=yes resource_transferred=yes old_resource_released=yes write=yes
+10: [MOVE ASSIGNMENT] close_count=3 close_fail_count=0
+10: [MOVE ASSIGNMENT] PASS
+10: [OPEN] artifacts/w2-cpp-3-self-move.txt
+10: [CLOSE] count=4 status=ok
+10: [SELF MOVE] preserved=yes no_early_close=yes write=yes
+10: [SELF MOVE] PASS
+10: [OPEN] artifacts/w2-cpp-3-empty-source.txt
+10: [OPEN] artifacts/w2-cpp-3-empty-target-old.txt
+10: [CLOSE] count=5 status=ok
+10: [CLOSE] count=6 status=ok
+10: [EMPTY SOURCE] source_empty=yes target_empty=yes owner_valid=yes old_resource_released=yes
+10: [EMPTY SOURCE] PASS
+10: [OPEN] artifacts/w2-cpp-3-vector-0.txt
+10: [OPEN] artifacts/w2-cpp-3-vector-extra.txt
+10: [CLOSE] count=7 status=ok
+10: [CLOSE] count=8 status=ok
+10: [VECTOR] capacity_grew=yes first_resource_preserved=yes all_valid=yes
+10: [VECTOR] move_count=1 expected=1
+10: [VECTOR] PASS
+10:
+10: === W2-C++-3 RESULT: PASS ===
+10: TOTAL_CLOSE_COUNT=8
+10: TOTAL_CLOSE_FAIL_COUNT=0
+1/1 Test #10: w2_cpp_3_movable_file ............   Passed    0.01 sec
+
+The following tests passed:
+	w2_cpp_3_movable_file
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.03 sec
+CTEST_RC=0

@@ -1,0 +1,43 @@
+COMMAND:
+g++ -std=c++17 -g -pthread -I include \
+    labs/w02/movable_file.cpp -o artifacts/w2-cpp-3
+
+COMMAND:
+timeout 15s ./artifacts/w2-cpp-3
+
+ACTUAL RESULT:
+
+COMPILE_RC=0
+
+[OPEN] artifacts/w2-cpp-3-move-ctor.txt
+[CLOSE] count=1 status=ok
+[MOVE CONSTRUCTOR] PASS
+[OPEN] artifacts/w2-cpp-3-target-old.txt
+[OPEN] artifacts/w2-cpp-3-source.txt
+[CLOSE] count=2 status=ok
+[CLOSE] count=3 status=ok
+[MOVE ASSIGNMENT] source_empty=yes target_valid=yes resource_transferred=yes old_resource_released=yes write=yes
+[MOVE ASSIGNMENT] close_count=3 close_fail_count=0
+[MOVE ASSIGNMENT] PASS
+[OPEN] artifacts/w2-cpp-3-self-move.txt
+[CLOSE] count=4 status=ok
+[SELF MOVE] preserved=yes no_early_close=yes write=yes
+[SELF MOVE] PASS
+[OPEN] artifacts/w2-cpp-3-empty-source.txt
+[OPEN] artifacts/w2-cpp-3-empty-target-old.txt
+[CLOSE] count=5 status=ok
+[CLOSE] count=6 status=ok
+[EMPTY SOURCE] source_empty=yes target_empty=yes owner_valid=yes old_resource_released=yes
+[EMPTY SOURCE] PASS
+[OPEN] artifacts/w2-cpp-3-vector-0.txt
+[OPEN] artifacts/w2-cpp-3-vector-extra.txt
+[CLOSE] count=7 status=ok
+[CLOSE] count=8 status=ok
+[VECTOR] capacity_grew=yes first_resource_preserved=yes all_valid=yes
+[VECTOR] move_count=1 expected=1
+[VECTOR] PASS
+
+=== W2-C++-3 RESULT: PASS ===
+TOTAL_CLOSE_COUNT=8
+TOTAL_CLOSE_FAIL_COUNT=0
+RUN_RC=0

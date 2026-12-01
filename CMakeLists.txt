@@ -178,3 +178,28 @@ set_tests_properties(
     w2_cpp_2_file_guard_variant
     PROPERTIES TIMEOUT 15
 )
+
+
+# W2-C++-3: movable file ownership experiment
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/artifacts")
+
+add_executable(
+    w2_movable_file
+    labs/w02/movable_file.cpp
+)
+
+target_compile_features(
+    w2_movable_file
+    PRIVATE cxx_std_17
+)
+
+add_test(
+    NAME w2_cpp_3_movable_file
+    COMMAND $<TARGET_FILE:w2_movable_file>
+)
+
+set_tests_properties(
+    w2_cpp_3_movable_file
+    PROPERTIES
+    TIMEOUT 15
+)
