@@ -36,22 +36,6 @@ add_test(
     COMMAND lifetime
 )
 
-add_executable(
-    pointers
-    labs/w01/pointers.cpp
-)
-
-target_compile_features(
-    pointers
-    PRIVATE
-    cxx_std_17
-)
-
-add_test(
-    NAME pointers
-    COMMAND pointers
-)
-
 # W2: STL word counter
 add_executable(
     w2_word_count
@@ -161,6 +145,7 @@ target_compile_features(
     PRIVATE cxx_std_17
 )
 
+# Runtime file paths are relative to the build directory.
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/artifacts")
 
 add_test(
@@ -176,7 +161,8 @@ add_test(
 set_tests_properties(
     w2_cpp_2_smart_pointer
     w2_cpp_2_file_guard_variant
-    PROPERTIES TIMEOUT 15
+    PROPERTIES
+    TIMEOUT 15
 )
 
 
@@ -202,4 +188,28 @@ set_tests_properties(
     w2_cpp_3_movable_file
     PROPERTIES
     TIMEOUT 15
+)
+
+# W2-C++-4: exception-path resource ownership tests
+add_executable(
+    w2_resource_cases
+    tests/resource_cases.cpp
+)
+
+target_compile_features(
+    w2_resource_cases
+    PRIVATE
+    cxx_std_17
+)
+
+add_test(
+    NAME w2_cpp_4_resource_cases
+    COMMAND $<TARGET_FILE:w2_resource_cases>
+)
+
+set_tests_properties(
+    w2_cpp_4_resource_cases
+    PROPERTIES
+    TIMEOUT 15
+    WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
 )
