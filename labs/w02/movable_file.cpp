@@ -94,6 +94,11 @@ public:
         return file_;
     }
 
+    // 只读查询：检查是否持有有效文件资源
+    bool is_open() const noexcept{
+	return file_ != nullptr;
+    }
+
     static int close_count() noexcept {
         return close_count_;
     }
@@ -128,6 +133,21 @@ static_assert(
     "Move assignment must be noexcept"
 );
 
+// is_open 必须返回 bool
+static_assert(
+    std::is_same_v<
+        decltype(std::declval<const FileGuard&>().is_open()),
+        bool
+    >,
+    "is_open must return bool"
+);
+
+// is_open 必须 noexcept
+static_assert(
+    noexcept(std::declval<const FileGuard&>().is_open()),
+    "is_open must be noexcept"
+);
+
 
 bool test_move_constructor() {
     const int before = FileGuard::close_count();
@@ -136,13 +156,25 @@ bool test_move_constructor() {
     bool source_empty = false;
     bool target_valid = false;
     bool write_ok = false;
-
+bool before_move_open = false;
+bool source_query_ok = false;
+bool target_query_ok = false;
+bool query_no_close = false;
 
 {
     FileGuard source("artifacts/w2-cpp-3-move-ctor.txt");
+    before_move_open = source.is_open();
 
     // TODO 1: 移动构造 target
     FileGuard target(std::move(source));
+const int before_query = FileGuard::close_count();
+
+source_query_ok = !source.is_open();
+
+target_query_ok = target.is_open();
+
+query_no_close =
+    FileGuard::close_count() == before_query;
 
     // TODO 2: 源对象必须为空
     source_empty = (source.get() == nullptr);
@@ -170,6 +202,10 @@ bool test_move_constructor() {
     // TODO 6: 验证关闭没有失败
 
     const bool passed =
+	before_move_open &&
+	source_query_ok &&
+	target_query_ok &&
+	query_no_close &&
         source_empty &&
         target_valid &&
         write_ok &&
@@ -180,6 +216,14 @@ bool test_move_constructor() {
         "[MOVE CONSTRUCTOR] %s\n",
         passed ? "PASS" : "FAIL"
     );
+std::printf(
+    "[IS_OPEN] before_move=%d source_empty=%d "
+    "target_open=%d query_no_close=%d\n",
+    before_move_open,
+    source_query_ok,
+    target_query_ok,
+    query_no_close
+);
 
     return passed;
 }

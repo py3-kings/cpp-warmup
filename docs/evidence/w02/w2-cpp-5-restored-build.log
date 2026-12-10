@@ -1,0 +1,6 @@
+gmake[3]: Warning: File 'w2_resource_cases' has modification time 0.4 s in the future
+[ 50%] Building CXX object CMakeFiles/w2_resource_cases.dir/tests/resource_cases.cpp.o
+[100%] Linking CXX executable w2_resource_cases
+gmake[3]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target w2_resource_cases
+RESTORED_BUILD_RC=0

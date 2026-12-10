@@ -1,0 +1,2 @@
+65:    //require(!passed, "intentional fault: normal close assertion inverted");
+66:    require(!passed, "intentional fault: normal close assertion inverted");

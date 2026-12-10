@@ -1,0 +1,4 @@
+[ 50%] Building CXX object CMakeFiles/w2_resource_cases.dir/tests/resource_cases.cpp.o
+[100%] Linking CXX executable w2_resource_cases
+[100%] Built target w2_resource_cases
+RECOVERY_BUILD_RC=0

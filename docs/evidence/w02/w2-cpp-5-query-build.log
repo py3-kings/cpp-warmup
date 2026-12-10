@@ -1,0 +1,4 @@
+[ 50%] Building CXX object CMakeFiles/w2_movable_file.dir/labs/w02/movable_file.cpp.o
+[100%] Linking CXX executable w2_movable_file
+[100%] Built target w2_movable_file
+BUILD_RC=0

@@ -1,0 +1,16 @@
+Internal ctest changing into directory: /mnt/d/work/cpp-media-player/build-resource
+Test project /mnt/d/work/cpp-media-player/build-resource
+  Test  #1: toolchain_check
+  Test  #2: lifetime
+  Test  #3: w2_word_count_normal
+  Test  #4: w2_word_count_normal_exact
+  Test  #5: w2_word_count_empty_exact
+  Test  #6: w2_word_count_missing
+  Test  #7: w2_word_count_case_exact
+  Test  #8: w2_cpp_2_smart_pointer
+  Test  #9: w2_cpp_2_file_guard_variant
+  Test #10: w2_cpp_3_movable_file
+  Test #11: w2_cpp_4_resource_cases
+
+Total Tests: 11
+CTEST_LIST_RC=0

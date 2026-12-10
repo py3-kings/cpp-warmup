@@ -1,0 +1,17 @@
+Internal ctest changing into directory: /mnt/d/work/cpp-media-player/build-wsl
+Test project /mnt/d/work/cpp-media-player/build-wsl
+    Start 11: w2_cpp_4_resource_cases
+1/1 Test #11: w2_cpp_4_resource_cases ..........***Failed    0.00 sec
+[TEST FAILED] intentional fault: normal close assertion inverted
+[NORMAL CLOSE] close_count=1 expected=1
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.02 sec
+
+The following tests FAILED:
+	 11 - w2_cpp_4_resource_cases (Failed)
+Errors while running CTest
+FAULT_CTEST_RC=8
+FAULT_DETECTION=PASS

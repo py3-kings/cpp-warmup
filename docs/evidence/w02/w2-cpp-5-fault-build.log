@@ -1,0 +1,6 @@
+gmake[3]: Warning: File '/mnt/d/work/cpp-media-player/tests/resource_cases.cpp' has modification time 0.12 s in the future
+[ 50%] Building CXX object CMakeFiles/w2_resource_cases.dir/tests/resource_cases.cpp.o
+[100%] Linking CXX executable w2_resource_cases
+gmake[3]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target w2_resource_cases
+FAULT_BUILD_RC=0
