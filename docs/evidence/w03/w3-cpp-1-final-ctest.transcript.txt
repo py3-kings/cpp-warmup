@@ -1,0 +1,12 @@
+W3-C++-1 FINAL CTEST AFTER MAIN VALIDATION FIX
+
+Command:
+ctest --test-dir build-w3 -R '^w3_cpp_1_counter$' --output-on-failure
+
+1/1 Test #12: w3_cpp_1_counter ................. Passed
+
+100% tests passed, 0 tests failed out of 1
+
+CTEST_RC=0
+
+Source: user-provided WSL terminal output.

@@ -1,0 +1,12 @@
+W3-C++-1 FINAL DIRECT RUN
+
+Actual output:
+
+counter_a: 10000
+counter_b: 10000
+actual total: 20000
+independent total: 20000
+
+RUN_RC=0
+
+Source: user-provided WSL terminal output.

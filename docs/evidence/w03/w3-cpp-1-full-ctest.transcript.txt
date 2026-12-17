@@ -1,0 +1,31 @@
+W3 FULL PROJECT REGRESSION
+
+Build:
+cmake --build build-w3 -j2
+
+BUILD_ALL_RC=0
+
+CTest:
+ctest --test-dir build-w3 --output-on-failure
+
+Results:
+12/12 tests passed.
+0 tests failed.
+
+FULL_CTEST_RC=0
+
+Tests:
+1 toolchain_check
+2 lifetime
+3 w2_word_count_normal
+4 w2_word_count_normal_exact
+5 w2_word_count_empty_exact
+6 w2_word_count_missing
+7 w2_word_count_case_exact
+8 w2_cpp_2_smart_pointer
+9 w2_cpp_2_file_guard_variant
+10 w2_cpp_3_movable_file
+11 w2_cpp_4_resource_cases
+12 w3_cpp_1_counter
+
+Source: user-provided WSL terminal output.

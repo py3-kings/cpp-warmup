@@ -1,0 +1,22 @@
+W3-C++-1 CMAKE CONFIGURATION AND BUILD
+
+Generator:
+Unix Makefiles
+
+Compiler:
+/usr/bin/c++
+
+Configuration:
+CONFIG_RC=0
+
+Target:
+w3_counter
+
+Build output:
+[ 50%] Building CXX object CMakeFiles/w3_counter.dir/labs/w03/counter.cpp.o
+[100%] Linking CXX executable w3_counter
+[100%] Built target w3_counter
+
+BUILD_RC=0
+
+Source: user-provided WSL terminal output.

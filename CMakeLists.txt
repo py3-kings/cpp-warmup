@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.20)
 
 project(ToolchainCheck LANGUAGES CXX)
 
+find_package(Threads REQUIRED)
+
 add_executable(
     toolchain_check
     labs/w01/toolchain.cpp
@@ -212,4 +214,33 @@ set_tests_properties(
     PROPERTIES
     TIMEOUT 15
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+)
+
+# W3-C++-1: mutex and thread experiment
+add_executable(
+    w3_counter
+    labs/w03/counter.cpp
+)
+
+target_compile_features(
+    w3_counter
+    PRIVATE
+    cxx_std_17
+)
+
+target_link_libraries(
+    w3_counter
+    PRIVATE
+    Threads::Threads
+)
+
+add_test(
+    NAME w3_cpp_1_counter
+    COMMAND $<TARGET_FILE:w3_counter>
+)
+
+set_tests_properties(
+    w3_cpp_1_counter
+    PROPERTIES
+    TIMEOUT 15
 )

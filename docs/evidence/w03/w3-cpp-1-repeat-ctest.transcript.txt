@@ -1,0 +1,13 @@
+W3-C++-1 REPEATED CTEST
+
+Command:
+ctest --test-dir build-w3 -R '^w3_cpp_1_counter$' --output-on-failure --repeat until-fail:10
+
+Result:
+10 consecutive executions passed.
+
+100% tests passed, 0 tests failed out of 1
+
+CTEST_RC=0
+
+Source: user-provided WSL terminal output.
