@@ -1,7 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(ToolchainCheck LANGUAGES CXX)
-
 find_package(Threads REQUIRED)
 
 add_executable(
@@ -244,3 +243,41 @@ set_tests_properties(
     PROPERTIES
     TIMEOUT 15
 )
+
+
+# W3-C++-2: bounded blocking queue
+
+add_executable(
+    w3_queue_test
+    labs/w03/queue_test.cpp
+)
+
+target_compile_features(
+    w3_queue_test
+    PRIVATE
+    cxx_std_17
+)
+
+target_include_directories(
+    w3_queue_test
+    PRIVATE
+    "${CMAKE_SOURCE_DIR}/include"
+)
+
+target_link_libraries(
+    w3_queue_test
+    PRIVATE
+    Threads::Threads
+)
+
+add_test(
+    NAME w3_cpp_2_bounded_queue
+    COMMAND $<TARGET_FILE:w3_queue_test>;
+)
+
+set_tests_properties(
+    w3_cpp_2_bounded_queue
+    PROPERTIES
+    TIMEOUT 30
+)
+

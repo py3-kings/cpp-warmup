@@ -1,0 +1,8 @@
+TASK=W3-C++-2
+COMMAND=ctest --test-dir build-wsl --output-on-failure
+
+13/13 tests passed.
+0 tests failed.
+Total Test time: 0.56 sec
+
+RESULT=PASS

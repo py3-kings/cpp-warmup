@@ -1,0 +1,13 @@
+TASK=W3-C++-2
+COMMAND=./build-wsl/w3_queue_test
+RESULT=PASS
+
+T1 PASS: normal push/pop
+T2 PASS: capacity limit
+T3 PASS: producer blocking
+T4 PASS: consumer blocking
+T5 PASS: close wakes producer
+T6 PASS: close wakes consumer
+T7 PASS: drain after close
+T8 PASS: zero capacity exception
+ALL TESTS PASSED
