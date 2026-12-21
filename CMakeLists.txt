@@ -281,3 +281,39 @@ set_tests_properties(
     TIMEOUT 30
 )
 
+
+# W3-C++-3: bounded queue stop and wakeup tests
+
+add_executable(
+    w3_queue_stop_test
+    labs/w03/queue_stop_test.cpp
+)
+
+target_compile_features(
+    w3_queue_stop_test
+    PRIVATE
+    cxx_std_17
+)
+
+target_include_directories(
+    w3_queue_stop_test
+    PRIVATE
+    "${CMAKE_SOURCE_DIR}/include"
+)
+
+target_link_libraries(
+    w3_queue_stop_test
+    PRIVATE
+    Threads::Threads
+)
+
+add_test(
+    NAME w3_cpp_3_queue_stop
+    COMMAND $<TARGET_FILE:w3_queue_stop_test>
+)
+
+set_tests_properties(
+    w3_cpp_3_queue_stop
+    PROPERTIES
+    TIMEOUT 10
+)

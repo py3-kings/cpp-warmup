@@ -64,17 +64,28 @@ public:
         return value;
     }
 
-    // 关闭队列，唤醒所有等待线程
-    void close() {
-        {
-            std::lock_guard<std::mutex> lock(mutex_);
+    // 停止队列，唤醒所有等待线程
+void stop() {
+    {
+        // TODO 1：使用 lock_guard 获取 mutex_
+        std::lock_guard<std::mutex> lock(mutex_);
 
-            closed_ = true;
-        }
-
-        not_empty_.notify_all();
-        not_full_.notify_all();
+        // TODO 2：将共享停止标记 closed_ 设置为 true
+        closed_ = true;
     }
+
+    // TODO 3：通知所有等待数据的消费者
+    not_empty_.notify_all();
+
+    // TODO 4：通知所有等待空间的生产者
+    not_full_.notify_all();
+}
+
+// 兼容 w3-cpp-2 的关闭接口
+void close() {
+    // TODO 5：调用统一的停止接口 stop()
+    stop();
+}
 
     // 查询固定容量
     std::size_t capacity() const {
@@ -94,6 +105,12 @@ public:
 
         return closed_;
     }
+
+// 查询停止状态
+bool is_stopped() const {
+    // TODO 6：复用已有 is_closed() 查询接口
+    return is_closed();
+}
 
 private:
     // 固定容量
