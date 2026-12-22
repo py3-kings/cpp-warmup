@@ -1,0 +1,11 @@
+COMMAND: cmake --build build-wsl --target w3_queue_stress -j2
+
+[ 50%] Building CXX object CMakeFiles/w3_queue_stress.dir/labs/w03/queue_stress.cpp.o
+[100%] Linking CXX executable artifacts/w3_queue_stress
+[100%] Built target w3_queue_stress
+
+COMMAND: cmake --build build-wsl -j2
+
+[100%] Built target w3_queue_stress
+
+BUILD_RC=0

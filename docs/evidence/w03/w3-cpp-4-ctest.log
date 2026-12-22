@@ -1,0 +1,9 @@
+COMMAND: ctest --test-dir build-wsl --output-on-failure
+
+15/15 tests passed.
+
+100% tests passed, 0 tests failed out of 15
+
+Total Test time: 1.56 sec
+
+CTEST_RC=0

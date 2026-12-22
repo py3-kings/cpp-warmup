@@ -1,0 +1,11 @@
+[normal] cap=1 expected=2000 actual=2000 accepted=2000 rejected=0 missing=0 duplicate=0 elapsed_ms=60 status=PASS
+[normal] cap=8 expected=2000 actual=2000 accepted=2000 rejected=0 missing=0 duplicate=0 elapsed_ms=15 status=PASS
+[normal] cap=64 expected=2000 actual=2000 accepted=2000 rejected=0 missing=0 duplicate=0 elapsed_ms=5 status=PASS
+[early_stop] cap=1 attempted=20000 accepted=5000 rejected=15000 popped=5000 payload_exact_match=true status=PASS
+[early_stop] cap=8 attempted=20000 accepted=5001 rejected=14999 popped=5001 payload_exact_match=true status=PASS
+[early_stop] cap=64 attempted=20000 accepted=5093 rejected=14907 popped=5093 payload_exact_match=true status=PASS
+[normal_smoke] status=PASS
+[early_stop_summary] status=PASS
+[overall] status=PASS
+
+RUN_RC=0

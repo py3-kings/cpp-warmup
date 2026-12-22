@@ -317,3 +317,45 @@ set_tests_properties(
     PROPERTIES
     TIMEOUT 10
 )
+
+# W3-C++-4: multi-producer multi-consumer stress test
+
+add_executable(
+    w3_queue_stress
+    labs/w03/queue_stress.cpp
+)
+
+target_compile_features(
+    w3_queue_stress
+    PRIVATE
+    cxx_std_17
+)
+
+target_include_directories(
+    w3_queue_stress
+    PRIVATE
+    "${CMAKE_SOURCE_DIR}/include"
+)
+
+target_link_libraries(
+    w3_queue_stress
+    PRIVATE
+    Threads::Threads
+)
+
+set_target_properties(
+    w3_queue_stress
+    PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/artifacts"
+)
+
+add_test(
+    NAME w3_cpp_4_queue_stress
+    COMMAND $<TARGET_FILE:w3_queue_stress>
+)
+
+set_tests_properties(
+    w3_cpp_4_queue_stress
+    PROPERTIES
+    TIMEOUT 15
+)
