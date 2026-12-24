@@ -1,0 +1,60 @@
+W4-C++-1: Distinguish Media Encoding and Container
+
+Environment:
+FFmpeg 6.1.1
+ffprobe 6.1.1
+WSL Ubuntu
+
+1. H.264 + AAC:
+Container: MP4
+Video codec: H.264
+Audio codec: AAC
+Resolution: 640x360
+Frame rate: 30 FPS
+Audio: 48000 Hz, mono
+Duration: 10 seconds
+Video frames: 300
+
+2. MPEG-4 Part 2 + AAC:
+Container: MP4
+Video codec: MPEG-4 Part 2
+Audio codec: AAC
+
+3. Audio-only:
+Container: M4A/MP4 family
+Streams: 1
+Audio codec: AAC
+Sample rate: 48000 Hz
+Channels: 1
+
+4. Raw video:
+Format: YUV420P
+Expected: 103680000 bytes
+Actual: 103680000 bytes
+Result: PASS
+
+5. Raw audio:
+Format: PCM S16LE
+Expected: 960000 bytes
+Original extraction: 960512 bytes
+10-second extraction: 960000 bytes
+
+6. AAC boundary:
+First packet skip_samples: 1024
+Last packet duration: 768
+Original PCM difference: 512 bytes (256 samples)
+
+7. Independent variant:
+Same MP4 container supports H.264 and MPEG-4 Part 2.
+Result: PASS
+
+8. Boundary invariant:
+Audio-only container still distinguishes format and codec.
+Result: PASS
+
+9. Understanding:
+YUV is decoded video pixel data.
+PCM is decoded audio sample data.
+Result: PASS
+
+Engineering acceptance: PASS
