@@ -359,3 +359,26 @@ set_tests_properties(
     PROPERTIES
     TIMEOUT 15
 )
+
+# W4-C++-2: time base conversion experiment
+add_executable(
+    w4_timebase
+    labs/w04/timebase.cpp
+)
+
+target_compile_features(
+    w4_timebase
+    PRIVATE
+    cxx_std_17
+)
+
+add_test(
+    NAME w4_cpp_2_timebase
+    COMMAND $<TARGET_FILE:w4_timebase>
+)
+
+set_tests_properties(
+    w4_cpp_2_timebase
+    PROPERTIES
+    TIMEOUT 15
+)

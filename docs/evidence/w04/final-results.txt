@@ -1,0 +1,48 @@
+W4-C++-2 FINAL RESULTS
+
+CONFIGURE_RC=0
+BUILD_RC=0
+RUN_RC=0
+TARGET_CTEST=1/1 PASS
+FULL_BUILD_RC=0
+FULL_CTEST=16/16 PASS
+
+NORMAL PATH:
+180000 * 1/90000 = 2 seconds PASS
+
+TIMEBASE COMPARISON:
+180000 * 1/90000 = 2 seconds
+2000 * 1/1000 = 2 seconds
+PASS
+
+AUDIO VARIANT:
+48000 * 1/48000 = 1 second
+PASS
+
+NEGATIVE TIMESTAMP:
+-90000 * 1/90000 = -1 second
+PASS
+
+INVALID DENOMINATOR:
+REJECTED PASS
+
+FFPROBE:
+H264 video packets: 300
+MPEG4 video packets: 300
+H264 audio packets: 470
+
+H264 video:
+PTS and DTS differ in observed packets.
+
+MPEG4 video:
+First ten observed packets have equal PTS and DTS.
+
+AAC audio:
+First packet PTS/DTS = -1024
+PTS_TIME/DTS_TIME = -0.021333
+
+AV_NOPTS_VALUE:
+Concept documented.
+Direct runtime test NOT IMPLEMENTED.
+
+ENGINEERING_ACCEPTANCE=PASS_WITH_LIMITATION
